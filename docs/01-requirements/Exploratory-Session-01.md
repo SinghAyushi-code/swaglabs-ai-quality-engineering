@@ -79,10 +79,10 @@ Severity uses the "we own this shop" framing.
 | DEF-001 | An order can be completed with an empty cart ($0.00) | Major | US-024 |
 | DEF-002 | Checkout accepts spaces as first name, last name and postal code | Major | US-022, US-023 |
 | DEF-003 | Cancel on the overview goes to Products, while Cancel on the details page goes to the Cart | Minor | US-029 |
-| DEF-004 | The confirmation page can be opened directly, saying an order was placed when it wasn't | Critical | New story needed (checkout steps in order) |
+| DEF-004 | The confirmation page can be opened directly, saying an order was placed when it wasn't | Critical | US-034 (originally "New story needed"; link updated by DEC-022) |
 | DEF-005 | After Reset App State, product buttons still say "Remove" until the page is reloaded | Minor | US-020 |
 | DEF-006 | After logout, the next user on the same browser gets the previous user's cart | Major | US-021 |
-| DEF-007 | The shop can be entered without a password by setting the login cookie by hand | Critical | US-005 (new AC needed) |
+| DEF-007 | The shop can be entered without a password by setting the login cookie by hand | Critical | US-035 (originally "US-005, new AC needed"; link updated by DEC-022) |
 | DEF-008 | Item total shows a floating-point error ("$119.94999999999999") for some carts. Seen for every user that reached the overview. Tax and total are correct. | Major | US-027 |
 | DEF-009 | `problem_user`: every product shows the same "not found" image | Major | US-008 |
 | DEF-010 | `problem_user`, `error_user`: Bolt T-Shirt, Fleece Jacket and Test.allTheThings() T-Shirt can't be added to the cart | Critical | US-012 |
@@ -94,6 +94,9 @@ Severity uses the "we own this shop" framing.
 | DEF-016 | `visual_user`: prices shown on the product list differ from the prices charged at checkout | Critical | US-008, US-027 |
 | DEF-017 | `visual_user`: Backpack image broken; cart icon moved out of position | Minor | US-008, cross-cutting |
 | DEF-018 | `performance_glitch_user`: login takes 5.1 s against 0.1–0.2 s for other users (measured once) | Minor | Cross-cutting (functional check only, CON-03) |
+| DEF-019 | Session ends sooner than the required 30 minutes of inactivity. Evidence is **indirect**: the login cookie is set to expire 10 minutes after login (seen 2026-11-13). A logout was not watched happening. Raised 2026-11-14 after DEC-007. | Major | US-035 AC2 |
+| DEF-020 | An invalid product page (`inventory-item.html?id=99`) shows the price "$√-1". Seen 2026-11-13; raised 2026-11-14 after DEC-007. | Minor | US-009 AC4 |
+| DEF-021 | The login page shows every username and the shared password (confirmed 2026-11-13). Logged 2026-11-16 by DEC-021; the site cannot be changed (CON-01). | Major (DEC-023) | US-007 AC1 |
 
 ## Decisions
 
@@ -105,3 +108,20 @@ Severity uses the "we own this shop" framing.
 | DEC-004 | 2026-11-13 | Raise US-021 (cart privacy) from Medium to High | Ayushi Singh (PO role) | Priority matches the privacy risk |
 | DEC-005 | 2026-11-13 | Raise US-023 (checkout field messages) from Medium to High | Ayushi Singh (PO role) | Priority matches release gate SC-04 |
 | DEC-006 | 2026-11-13 | Accept the 18 defect severities as proposed | Ayushi Singh (QA Lead role) | Severities above are final for v0.2 |
+| DEC-007 | 2026-11-14 | Observed behaviour register: accept OB-01, 02, 04, 05, 06, 07, 08. **Reject OB-03**: the session must end after 30 minutes of inactivity, not 10 minutes after login. | Ayushi Singh (PO role) | Backlog v0.3; DEF-019 and DEF-020 raised |
+| DEC-008 | 2026-11-14 | Severities for the new defects: DEF-019 Major, DEF-020 Minor | Ayushi Singh (QA Lead role) | Severities final |
+| DEC-009 | 2026-11-16 | Release criterion SC-07 ("no open Critical or High defects on Must items") uses the defect scale Critical, Major, Minor: "High" means **Major**. Open Critical and Major defects on Must items block release unless the PO accepts each in writing. | Ayushi Singh (PO role) | Test strategy SC-07 check covers Critical and Major defects |
+| DEC-010 | 2026-11-16 | `locked_out_user` simulates a locked or suspended account and is linked to risk R-10 (blocked customers) | Ayushi Singh (QA Lead role) | Test-user matrix links `locked_out_user` to R-10 |
+| DEC-011 | 2026-11-16 | Risk links for test prioritisation: a story with no risk in its own "Traces to" row takes the risks listed for its epic in the Backlog, labelled "from epic" | Ayushi Singh (QA Lead role) | Every High story has at least one linked risk; test order uses these links |
+| DEC-012 | 2026-11-16 | For SC-07, a "Must item" is a High-priority story, as the Backlog priority table states (High = Must) | Ayushi Singh (PO role) | US-007 and US-021 are Must items (DEF-006 is in scope for SC-07); US-024 (Medium) is not, so DEF-001 does not block release under SC-07 |
+| DEC-013 | 2026-11-16 | US-022 AC3 ("details not changed or lost when I continue") is not testable in MVP 1: no page shows the entered details again (CON-02). Residual risk linked to R-03 | Ayushi Singh (QA Lead role) | US-022 AC3 listed as not testable; no pass or fail recorded |
+| DEC-014 | 2026-11-16 | Add two proposed risks: R-13 store access with a hand-set login cookie (DEF-007); R-14 order confirmation shown when no order was placed (DEF-004). Likelihood, impact and rating to be approved when the test strategy is reviewed | Ayushi Singh (PO role) | Test strategy lists R-13 and R-14 as proposed; BV-001 R-01 to R-12 unchanged |
+| DEC-015 | 2026-11-16 | Add 5 end-to-end purchase test cases, one per test user that can log in (TC-E2E-01 to TC-E2E-05) | Ayushi Singh (QA Lead role) | Evidence for SC-06 (degraded conditions) |
+| DEC-016 | 2026-11-16 | Approve the TST-001 recommendations: R-13 rated 4 × 5 = 20 (High) and R-14 rated 2 × 4 = 8 (Medium); severity definitions for Critical, Major, Minor; browser Chromium at 1280 × 720; Day 4 automation plan; test depth per risk level; coverage method for each Medium and Low story | Ayushi Singh (QA Lead role) | TST-001 §2, §4, §5, §6, §9 recommendations become decisions |
+| DEC-017 | 2026-11-16 | Move US-027 (order total) up the test order: it also takes its epic's risks (EP-04: R-02, R-03, R-05, R-08), giving a highest rating of 20 | Ayushi Singh (QA Lead role) | US-027 sorts with the other rating-20 stories |
+| DEC-018 | 2026-11-16 | Accept accessibility (QA-MIS-07) and browsers and screen sizes beyond the one chosen (QA-MIS-08) as untested in MVP 1 | Ayushi Singh (PO role) | Both gaps accepted as untested |
+| DEC-019 | 2026-11-16 | Do not raise US-025 and US-029 to High (QA-DEF-03 rejected for these two); close QA-DEF-04 as already handled by DEC-004 | Ayushi Singh (PO role) | Priorities unchanged |
+| DEC-020 | 2026-11-16 | No time limit for `performance_glitch_user` in MVP 1 (QA-AMB-08 proposal not adopted); tested on function only (CON-03) | Ayushi Singh (PO role) | Elapsed time recorded as information only |
+| DEC-021 | 2026-11-16 | Log US-007 (credentials shown on the login page) as defect DEF-021; severity to be set by the Human_Owner | Ayushi Singh (QA Lead role) | DEF-021 added; counted in SC-07 once a severity is set |
+| DEC-022 | 2026-11-16 | Update the Story column of DEF-004 (to US-034) and DEF-007 (to US-035) to match the Backlog links | Ayushi Singh (QA Lead role) | Session 01 and Backlog agree |
+| DEC-023 | 2026-11-16 | DEF-021 severity: Major (exposes customer credentials; purchase still possible) | Ayushi Singh (QA Lead role) | DEF-021 in scope for SC-07; no written acceptance yet |

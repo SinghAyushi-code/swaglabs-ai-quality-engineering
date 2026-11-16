@@ -5,12 +5,12 @@
 | Field | Value |
 |---|---|
 | Document ID | PB-001 |
-| Version | 0.2 (Validated draft) |
+| Version | 0.3 (Baseline for test design) |
 | Status | Validated against the live site on 2026-11-13 ([Exploratory Session 01](Exploratory-Session-01.md)). PO decisions DEC-001 to DEC-006 applied. |
 | Artefact Owner | Ayushi Singh – Senior Product Owner |
 | Sources | [Business Vision BV-001](Business-Vision.md), [Business Analysis](SauceDemo-Business-Analysis.md), [Assumption Validation Log](Assumption-Validation-Log.md), [Business Vision Review](Business-Vision-Review.md) |
 | AI involvement | v0.1 drafted by AI (Kiro) from knowledge of SauceDemo. v0.2 updated with live-site evidence and human decisions. See [AI Usage Log](../00-ai-governance/AI-Usage-Log.md). |
-| Change log | v0.2 (correction): items copied from site behaviour marked [PO-pending] and listed in the OB register; the AI's own "not a defect" rulings withdrawn. v0.2: [Validate] markers replaced with observed text; US-034 and US-035 added; US-021 and US-023 raised to High; US-024 approved; DEC-001 applied to US-029; known defects linked to stories. |
+| Change log | v0.3 (2026-11-14): all observed-behaviour items decided by the PO (DEC-007); US-035 AC2 now requires a 30-minute inactivity timeout; US-011 AC5 added; DEF-019 and DEF-020 linked. v0.2 (correction): items copied from site behaviour marked [PO-pending] and listed in the OB register; the AI's own "not a defect" rulings withdrawn. v0.2: [Validate] markers replaced with observed text; US-034 and US-035 added; US-021 and US-023 raised to High; US-024 approved; DEC-001 applied to US-029; known defects linked to stories. |
 | Framing | Swag Labs online retail store (see BV-001 Framing Decision). Special test users are simulated production conditions, not personas. |
 
 ## How to Read This Backlog
@@ -38,7 +38,7 @@
 
 **Requirements are the test basis.** Where testing found the site different from a story, a defect was logged and the story was **not** changed. Changes to stories come only from Product Owner decisions (DEC-xxx).
 
-**[PO-pending]** marks text in v0.2 that was copied from the live site's behaviour (exact messages, catalogue prices, business rules). Observed behaviour is not a requirement until the PO confirms it. Each item is listed in the "Observed Behaviour Awaiting PO Decision" register at the end. Until it is decided, a test must not use that item as its expected result.
+**Observed behaviour:** in v0.2, the AI copied some of the site's behaviour into the stories (exact messages, catalogue prices, business rules). Observed behaviour is not a requirement until the PO confirms it. All 8 items were decided in DEC-007 (see the register at the end) and are marked *(PO-approved, DEC-007)* or *(PO decision DEC-007)* where they appear.
 
 **Known defects** link a story to defects in [Exploratory Session 01](Exploratory-Session-01.md). A story with known defects is correctly specified; the site fails it.
 
@@ -79,7 +79,7 @@ Acceptance criteria:
 1. Given I am on the login page, when I enter a username and password that do not match an account, then I stay on the login page and see "Epic sadface: Username and password do not match any user in this service".
 2. The error does not reveal whether the username or the password was wrong.
 3. Given an error is shown, when I dismiss it, then the error disappears.
-4. **[PO-pending OB-02]** Usernames are case-sensitive and are not trimmed: "Standard_User" and "standard_user " (trailing space) are refused with the AC1 message.
+4. *(PO-approved, DEC-007)* Usernames are case-sensitive and are not trimmed: "Standard_User" and "standard_user " (trailing space) are refused with the AC1 message.
 
 #### US-003 Require username and password
 - **As a** customer
@@ -167,10 +167,10 @@ PO note: the SUT shows every username and the shared password (confirmed 2026-11
 
 Acceptance criteria:
 1. Given I have not logged in, when the login cookie (`session-username`) is set by hand to a valid username, then opening any store page shows the login page.
-2. **[PO-pending OB-03]** Given I have logged in, then my session ends 10 minutes after login and I am returned to the login page. (Observed: the cookie expires after 10 minutes. Whether activity extends it is not yet confirmed.)
+2. *(PO decision DEC-007)* Given I have logged in, then my session stays active while I use the store, and ends after **30 minutes of inactivity**, returning me to the login page. Each action resets the 30-minute timer.
 3. The login cookie is marked HttpOnly and Secure. (Observed: neither is set.)
 
-**Known defects:** DEF-007 (Critical): AC1 fails for `standard_user`; the shop opens with no password. AC3 also fails.
+**Known defects:** DEF-007 (Critical): AC1 fails for `standard_user`; the shop opens with no password. AC3 also fails. DEF-019 (Major): AC2 fails, because the login cookie expires 10 minutes after login (indirect evidence, to be confirmed by a test).
 
 Testing note: check AC1 with one hand-set cookie only. No automated attacks on the shared demo (CON-03).
 
@@ -199,7 +199,7 @@ Acceptance criteria:
 4. Each price matches the reference catalogue, in US dollars with 2 decimal places (for example "$29.99").
 5. Each product has an Add to cart control (see US-012).
 
-**[PO-pending OB-04]** Reference catalogue (copied from the live site on 2026-11-13, not yet confirmed by the PO as the official price list; detail page `inventory-item.html?id=N`):
+Reference catalogue: the **official price list**, approved by the PO (DEC-007). Detail page `inventory-item.html?id=N`. Expected prices and totals in tests come from this table.
 
 | ID | Product | Price |
 |---|---|---|
@@ -229,7 +229,9 @@ Acceptance criteria:
 3. Given I am on a detail page, when I select Back to products, then I return to the Products page.
 4. Given I open a detail page for a product that doesn't exist (for example `?id=99`), then I see a clear "not found" message with no price, and can return to Products.
 
-Observed for AC4: "ITEM NOT FOUND" with joke text and the price "$√-1". **[PO-pending OB-07]** AC4 itself was added by the AI in v0.2 and needs PO approval. If approved, the price shown fails AC4 and should be raised as a defect. The AI should not have decided "not yet raised as a defect".
+AC4 was added by the AI in v0.2 and approved by the PO (DEC-007).
+
+**Known defects:** DEF-020 (Minor): the not-found page shows the price "$√-1".
 
 ### FT-02.3 Sorting
 
@@ -264,9 +266,9 @@ Acceptance criteria:
 1. When I select Price (low to high), then each product's price is less than or equal to the next one's.
 2. When I select Price (high to low), then each product's price is greater than or equal to the next one's.
 3. The chosen sort option stays selected while I remain on the Products page.
-4. **[PO-pending OB-05]** Products with the same price are ordered by name, A to Z. (Observed: Bolt T-Shirt and Test.allTheThings() T-Shirt both cost $15.99, and Bolt is listed first in both directions.)
+4. *(PO-approved, DEC-007)* Products with the same price are ordered by name, A to Z. (Observed: Bolt T-Shirt and Test.allTheThings() T-Shirt both cost $15.99, and Bolt is listed first in both directions.)
 
-**[PO-pending OB-06]** Observed: the sort resets to Name (A to Z) after opening a product and returning. The stories don't say whether the sort should be kept. The PO decides: add a requirement (the site then has a defect) or accept the behaviour. The AI wrongly decided "it isn't a defect" in the first v0.2 edit.
+5. *(PO-approved, DEC-007)* After I open a product and return to the Products page, the sort resets to Name (A to Z).
 
 **Known defects:** DEF-012.
 
@@ -530,7 +532,7 @@ Acceptance criteria:
 
 Acceptance criteria:
 1. "Item total" equals the sum of item prices in the order, using the prices shown to the customer.
-2. "Tax" equals the item total × 8%, rounded to 2 decimal places (A-05 confirmed).
+2. "Tax" equals the item total × 8%, rounded to 2 decimal places (A-05 confirmed; 8% approved as the tax rule, DEC-007).
 3. "Total" equals item total + tax.
 4. Item total, tax and total are each shown in dollars with exactly 2 decimal places.
 5. Criteria 1–4 hold for every possible cart (63 combinations of the 6 products).
@@ -730,7 +732,7 @@ Totals: 35 stories. High 23, Medium 8, Low 4.
 | OI-06 | Update BV-001 MVP scope to include US-024, US-034 and US-035 | Open |
 | OI-07 | Decide the US-002 vs US-004 conflict: the lockout message confirms the password is correct | Open |
 | OI-08 | A human confirms the Critical findings of the QA review (QAR-001), which was an AI self-review | Open |
-| OI-09 | Decide OB-01 to OB-07 (observed behaviour copied into the stories) | Open. Needed before test design on Day 3. |
+| OI-09 | Decide OB-01 to OB-08 (observed behaviour copied into the stories) | **Closed** 2026-11-14 (DEC-007) |
 
 ## Observed Behaviour Awaiting PO Decision
 
@@ -738,12 +740,13 @@ In the v0.2 edit, the AI copied these items from the live site's behaviour into 
 
 | ID | Story | Copied from the site | Decision needed | Decision |
 |---|---|---|---|---|
-| OB-01 | US-002, US-003, US-004, US-005, US-023, US-028, US-030 | Exact screen messages, e.g. "Epic sadface: …", "Error: First Name is required", "Thank you for your order!" | Is this the approved wording? Normally confirmed by the PO or design. | Pending |
-| OB-02 | US-002 AC4 | Usernames are case-sensitive and not trimmed | Is that the intended login rule? | Pending |
-| OB-03 | US-035 AC2 | Session ends 10 minutes after login | What should the session timeout be? | Pending |
-| OB-04 | US-008 | Catalogue product names and prices | Is this the official price list? | Pending |
-| OB-05 | US-011 AC4 | Equal prices are ordered by name, A to Z | Is that the intended tie-break? | Pending |
-| OB-06 | US-011 | Sort resets after opening a product (the AI wrongly ruled "not a defect") | Should the sort choice be kept? | Pending |
-| OB-07 | US-009 AC4 | A not-found page for invalid products, with no price (AC added by the AI; the AI wrongly ruled "not yet raised as a defect") | Approve AC4? If yes, "$√-1" becomes a defect. | Pending |
+| OB-01 | US-002, US-003, US-004, US-005, US-023, US-028, US-030 | Exact screen messages, e.g. "Epic sadface: …", "Error: First Name is required", "Thank you for your order!" | Is this the approved wording? Normally confirmed by the PO or design. | **Accepted** (DEC-007) |
+| OB-02 | US-002 AC4 | Usernames are case-sensitive and not trimmed | Is that the intended login rule? | **Accepted** (DEC-007) |
+| OB-03 | US-035 AC2 | Session ends 10 minutes after login | What should the session timeout be? | **Rejected** (DEC-007): 30 minutes of inactivity. Site raised as DEF-019. |
+| OB-04 | US-008 | Catalogue product names and prices | Is this the official price list? | **Accepted** (DEC-007) |
+| OB-05 | US-011 AC4 | Equal prices are ordered by name, A to Z | Is that the intended tie-break? | **Accepted** (DEC-007) |
+| OB-06 | US-011 | Sort resets after opening a product (the AI wrongly ruled "not a defect") | Should the sort choice be kept? | **Accepted** (DEC-007): reset is intended; added as US-011 AC5 |
+| OB-07 | US-009 AC4 | A not-found page for invalid products, with no price (AC added by the AI; the AI wrongly ruled "not yet raised as a defect") | Approve AC4? If yes, "$√-1" becomes a defect. | **Accepted** (DEC-007). "$√-1" raised as DEF-020. |
+| OB-08 | US-027 AC2 | Tax is 8% of the item total (an assumption in the vision, A-05, confirmed on the site) | Is 8% the tax rule? | **Accepted** (DEC-007) |
 
-Items that are **not** in this register because they came from the business vision or a recorded PO decision, not from the site: the 8% tax (A-05), free shipping (A-04), Cancel destinations (DEC-001), re-login with an empty cart (DEC-003).
+All items are decided. Not in the register, because they came from a recorded PO decision rather than the site: free shipping (A-04), Cancel destinations (DEC-001), re-login with an empty cart (DEC-003).
