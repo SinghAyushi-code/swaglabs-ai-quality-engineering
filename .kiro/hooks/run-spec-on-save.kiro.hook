@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "Run spec on save",
+  "description": "When a Playwright spec file under tests/specs/ is saved, runs just that file's tests so you get immediate pass/fail feedback without triggering the entire suite.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "tests/specs/*.spec.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A Playwright spec file under tests/specs/ was just saved. Identify which file triggered this hook. Run only that file's tests (not the full suite) using the project's .env credentials, e.g.: cd tests && set -a && source .env && set +a && npx playwright test specs/FILENAME.spec.ts --reporter=list --timeout=20000 (replace FILENAME with the actual file saved). Report pass/fail counts and the first failure's error message if any test fails. Do not modify any code automatically — just report results."
+  },
+  "workspaceFolderName": "AI_SauceDemo",
+  "shortName": "run-spec-on-save"
+}

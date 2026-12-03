@@ -1,0 +1,17 @@
+{
+  "name": "swaglabs-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript automation framework for the Swag Labs (SauceDemo) store",
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright show-report",
+    "test:property": "playwright test --config lib/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "20.19.43",
+    "fast-check": "4.10.2",
+    "typescript": "5.9.3"
+  }
+}

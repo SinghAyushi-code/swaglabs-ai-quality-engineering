@@ -11,11 +11,18 @@ interview-notes/
 !.env.example
 
 # Node / Playwright (from Day 4)
+# These bare (no leading slash) patterns already match at any depth, so
+# tests/.env, tests/node_modules/, tests/test-results/ and
+# tests/playwright-report/ are covered without adding tests/-prefixed
+# duplicates. Verified with `git check-ignore -v`.
 node_modules/
 test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
+
+# Scratch/diagnostic files (temporary debugging scripts, never project content)
+.scratch/
 
 # OS and editor files
 .DS_Store

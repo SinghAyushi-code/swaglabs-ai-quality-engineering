@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run full suite",
+  "description": "Runs the entire Playwright test suite on demand and reports pass/fail counts.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "set -a && source .env && set +a && npx playwright test --reporter=list --timeout=20000",
+    "timeout": 180
+  }
+}

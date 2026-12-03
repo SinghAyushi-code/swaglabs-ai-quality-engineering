@@ -97,6 +97,7 @@ Severity uses the "we own this shop" framing.
 | DEF-019 | Session ends sooner than the required 30 minutes of inactivity. Evidence is **indirect**: the login cookie is set to expire 10 minutes after login (seen 2026-11-13). A logout was not watched happening. Raised 2026-11-14 after DEC-007. | Major | US-035 AC2 |
 | DEF-020 | An invalid product page (`inventory-item.html?id=99`) shows the price "$√-1". Seen 2026-11-13; raised 2026-11-14 after DEC-007. | Minor | US-009 AC4 |
 | DEF-021 | The login page shows every username and the shared password (confirmed 2026-11-13). Logged 2026-11-16 by DEC-021; the site cannot be changed (CON-01). | Major (DEC-023) | US-007 AC1 |
+| DEF-022 | The Checkout overview page (`checkout-step-two.html`) can be opened directly, with items in the cart, without ever submitting checkout details on the information page first — no redirect back to the information page happens. Confirmed 2026-11-24 by direct browser navigation (not just the automated test). Related to DEF-004 (same family: a checkout step reachable out of order) but a different page, so not already covered by it. | Critical (DEC-024) | US-034 AC1 |
 
 ## Decisions
 
@@ -125,3 +126,4 @@ Severity uses the "we own this shop" framing.
 | DEC-021 | 2026-11-16 | Log US-007 (credentials shown on the login page) as defect DEF-021; severity to be set by the Human_Owner | Ayushi Singh (QA Lead role) | DEF-021 added; counted in SC-07 once a severity is set |
 | DEC-022 | 2026-11-16 | Update the Story column of DEF-004 (to US-034) and DEF-007 (to US-035) to match the Backlog links | Ayushi Singh (QA Lead role) | Session 01 and Backlog agree |
 | DEC-023 | 2026-11-16 | DEF-021 severity: Major (exposes customer credentials; purchase still possible) | Ayushi Singh (QA Lead role) | DEF-021 in scope for SC-07; no written acceptance yet |
+| DEC-024 | 2026-11-24 | DEF-022 severity: Critical (a checkout step can be skipped entirely by direct URL, same family as DEF-004 which is already Critical) | Ayushi Singh (PO role) | DEF-022 in scope for SC-07; no written acceptance yet |
