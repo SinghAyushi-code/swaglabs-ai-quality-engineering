@@ -26,6 +26,13 @@ export default defineConfig({
   // test-results/tst004-outcomes-<runId>.json plus a short HTML summary,
   // reading the same RUN_ID fallback pattern used below.
   reporter: [
+    // 'list' prints each test's name and pass/fail status to the console
+    // as it runs, plus the final "X passed, Y failed" summary line. Added
+    // after discovering that CI's raw log showed almost no readable
+    // output without it — the other 3 reporters write to files, not the
+    // console, so a failing CI run gave no quick way to see what broke
+    // without downloading the artifact first.
+    ['list'],
     ['json', { outputFile: `test-results/run-${process.env.RUN_ID ?? Date.now()}.json` }],
     ['html', { outputFolder: `playwright-report/${process.env.RUN_ID ?? Date.now()}`, open: 'never' }],
     ['./lib/tst004-reporter.ts'],
