@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "atlassian-personal": {
+      "command": "uvx",
+      "args": ["mcp-atlassian"],
+      "env": {
+        "JIRA_URL": "https://singhayushi.atlassian.net",
+        "JIRA_USERNAME": "${SWAGLABS_JIRA_USERNAME}",
+        "JIRA_API_TOKEN": "${SWAGLABS_JIRA_API_TOKEN}",
+        "TOOLSETS": "default"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
